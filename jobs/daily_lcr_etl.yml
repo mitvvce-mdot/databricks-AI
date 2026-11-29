@@ -12,7 +12,7 @@ performance_target: PERFORMANCE_OPTIMIZED
 
 tasks:
   - task_key: setup_gold_schema
-    run_if: ALL_SUCCESS
+    run_if: ALL_SUCCES
     notebook_task:
       notebook_path: /Workspace/Shared/liquidity/etl/01_setup_dev_gold_schema
       source: WORKSPACE
