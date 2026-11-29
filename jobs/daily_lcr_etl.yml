@@ -1,0 +1,38 @@
+# Exported from workspace job 1025619520226514 (daily_lcr_etl).
+# Note: the live job is also configured with a git_source pointing at
+# https://github.com/mitvvce-mdot/databricks-AI.git, branch feat/databricks-zeroops.
+# Notebook source lives in this repo under liquidity/etl/.
+
+name: daily_lcr_etl
+
+max_concurrent_runs: 1
+queue:
+  enabled: true
+performance_target: PERFORMANCE_OPTIMIZED
+
+tasks:
+  - task_key: setup_gold_schema
+    run_if: ALL_SUCCESS
+    notebook_task:
+      notebook_path: /Workspace/Shared/liquidity/etl/01_setup_dev_gold_schema
+      source: WORKSPACE
+
+  - task_key: load_daily_lcr
+    depends_on:
+      - task_key: setup_gold_schema
+    run_if: ALL_SUCCESS
+    description: Incremental merge of lcr_daily + calendar into dev_gold.daily_lcr
+    notebook_task:
+      notebook_path: /Workspace/Shared/liquidity/etl/02_load_daily_lcr
+      source: WORKSPACE
+      base_parameters:
+        run_date: ""
+
+  - task_key: dq_checks
+    depends_on:
+      - task_key: load_daily_lcr
+    run_if: ALL_SUCCESS
+    description: Post-load data quality validation
+    notebook_task:
+      notebook_path: /Workspace/Shared/liquidity/etl/03_dq_daily_lcr
+      source: WORKSPACE
