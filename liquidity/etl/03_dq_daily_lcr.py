@@ -5,7 +5,7 @@
 # Author  : <your name>
 # Created : 2026-11-27
 
-TARGET_CATALOG = "leap_demo"
+TARGET_CATALOG = "liquidity_demo"
 FULL_TABLE     = f"{TARGET_CATALOG}.dev_gold.daily_lcr"
 
 checks = spark.sql(f"""

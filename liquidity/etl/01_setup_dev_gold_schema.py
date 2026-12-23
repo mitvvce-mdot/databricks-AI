@@ -1,12 +1,12 @@
 # Databricks notebook source
 # Notebook: 01_setup_dev_gold_schema
 # Purpose : One-time setup — create dev_gold schema and daily_lcr table
-# Catalog : leap_demo  (change if your target catalog differs)
+# Catalog : liquidity_demo  (change if your target catalog differs)
 # Author  : <your name>
 # Created : 2026-11-27
 
 # ── 0. Config ────────────────────────────────────────────────────────────────
-TARGET_CATALOG = "leap_demo"          # ← change to your writable catalog
+TARGET_CATALOG = "liquidity_demo"          # ← change to your writable catalog
 TARGET_SCHEMA  = "dev_gold"
 TARGET_TABLE   = "daily_lcr"
 FULL_TABLE     = f"{TARGET_CATALOG}.{TARGET_SCHEMA}.{TARGET_TABLE}"
