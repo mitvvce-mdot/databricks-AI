@@ -1,7 +1,7 @@
 # Databricks notebook source
 # Notebook: 02_load_daily_lcr
 # Purpose : Incremental (merge) daily load of dev_gold.daily_lcr
-#           Sources: leap_demo.metrics.lcr_daily  ×  leap_demo.ref.calendar
+#           Sources: liquidity_demo.metrics.lcr_daily  ×  liquidity_demo.ref.calendar
 # Schedule: Run once per business day after lcr_daily is refreshed
 # Author  : <your name>
 # Created : 2026-11-27
@@ -11,12 +11,12 @@ from delta.tables import DeltaTable
 from datetime import datetime, timezone
 
 # ── 0. Config ────────────────────────────────────────────────────────────────
-SOURCE_CATALOG  = "leap_demo"
-TARGET_CATALOG  = "leap_demo"          # ← change to your writable catalog
+SOURCE_CATALOG  = "liquidity_demo"
+TARGET_CATALOG  = "liquidity_demo"          # ← change to your writable catalog
 TARGET_SCHEMA   = "dev_gold"
 TARGET_TABLE    = "daily_lcr"
 FULL_TABLE      = f"{TARGET_CATALOG}.{TARGET_SCHEMA}.{TARGET_TABLE}"
-ETL_SOURCE_TAG  = "leap_demo.metrics.lcr_daily × leap_demo.ref.calendar"
+ETL_SOURCE_TAG  = "liquidity_demo.metrics.lcr_daily × liquidity_demo.ref.calendar"
 
 # Optional: pass a specific date via widget for backfill, else load all new dates
 dbutils.widgets.text("run_date", "", "Run date (YYYY-MM-DD, blank = incremental)")
