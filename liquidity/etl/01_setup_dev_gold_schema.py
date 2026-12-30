@@ -6,7 +6,7 @@
 # Created : 2026-11-27
 
 # ── 0. Config ────────────────────────────────────────────────────────────────
-TARGET_CATALO = "liquidity_demo"          # ← change to your writable catalog
+TARGET_CATALOG = "liquidity_demo"         # ← change to your writable catalog
 TARGET_SCHEMA  = "dev_gold"
 TARGET_TABLE   = "daily_lcr"
 FULL_TABLE     = f"{TARGET_CATALOG}.{TARGET_SCHEMA}.{TARGET_TABLE}"
